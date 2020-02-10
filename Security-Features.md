@@ -10,3 +10,6 @@ changes to their state alone. This massively increases security, as a user simpl
 they would be able to influence is their own position, which can be prevented by authorization on the server. This does of 
 course does add considerable overhead, with updates from the server sent every 17ms.   
 
+### Hashing
+
+All player paddles contain a unique hash known by only that client and the server. When a client tells the server to update its location, the server first checks if the users hash matches the hash saved on the server. This serves as a form of Authorization, preventing players from changing other players state.
